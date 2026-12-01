@@ -72,9 +72,12 @@ galaxies as photoheating in ionized regions suppresses gas accretion onto
 low-mass haloes. Galaxies and the IGM therefore evolve together and self-consistently.
 
 Meraxes is written in C, parallelized with MPI, and released under the GPL-3.0 license.
-Two companion packages complete it: DRAGONS [@dragons], a Python package for reading and
-analysing its output, and sector [@sector], a library that computes galaxy spectral
-energy distributions and magnitudes.
+Three companion packages work alongside Meraxes:
+[DRAGONS](https://github.com/meraxes-devs/dragons), a public Python package for reading
+and analysing its output; [sector](https://github.com/meraxes-devs/sector), a public
+library that computes galaxy spectral energy distributions and magnitudes; and Mhysa, to
+be released soon, which connects Meraxes to Python samplers and optimisers for Bayesian
+parameter inference [@mutch2024].
 
 # Statement of need
 
@@ -99,16 +102,14 @@ alongside 21-cm power spectra and light-cones (\autoref{fig:uvlf} and
 holes (red) from $z = 15$ to $5$, in a Meraxes model of the 210 $h^{-1}$ Mpc volume with
 merger trees augmented to the atomic-cooling limit [@qin2026]. Symbols show the observed
 luminosity functions of galaxies (blue), of faint active galactic nuclei found by JWST
-(orange) and of quasars (red), as compiled by @qin2026.\label{fig:uvlf}](uvlf.png){ width=100% }
+(orange) and of quasars (red), as compiled by @astrodatapy.\label{fig:uvlf}](uvlf.png){ width=100% }
 
-![Light-cones of the 21-cm brightness temperature, $\delta T_{\rm b}$, from $z \approx 30$
-to $5$ in the 210 $h^{-1}$ Mpc simulations of @balu2023. L210 uses the merger trees of the
-N-body simulation itself; L210_AUG extends them to haloes at the atomic-cooling limit with
-the Monte Carlo algorithm darkforest [@qiu2021]; L210_AUG_lowX and L210_AUG_highX give
-galaxies 100 times less and 100 times more soft X-ray luminosity per unit star formation
-rate than L210_AUG. The gas is seen in absorption (red to yellow) until X-ray heating turns
-the signal to emission (blue), and the signal vanishes inside ionized regions (black). With
-weak X-ray heating (lowX), the gas never goes into emission.\label{fig:lightcones}](lightcones.jpg){ width=100% }
+![Light-cones of the 21-cm brightness temperature $\delta T_{\rm b}$ from $z \approx 30$ to
+$5$ in the 210 $h^{-1}$ Mpc simulations of @balu2023: with the N-body merger trees (L210),
+with trees augmented to the atomic-cooling limit (L210_AUG), and with 100 times less or
+more soft X-ray luminosity per unit star formation rate (L210_AUG_lowX and
+L210_AUG_highX). The signal is in absorption (red to yellow) until X-ray heating turns it
+to emission (blue), and vanishes in ionized regions (black).\label{fig:lightcones}](lightcones.jpg){ width=100% }
 
 # State of the field
 
@@ -116,18 +117,17 @@ Semi-numerical 21-cm codes such as 21cmFAST [@mesinger2011; @murray2020] compute
 assembly histories.
 
 Established semi-analytic models, including L-Galaxies [@henriques2015], SAGE
-[@croton2016] and Shark [@lagos2018], model galaxies in detail but treat reionization as
+[@croton2016] and SHARK [@lagos2018], model galaxies in detail but treat reionization as
 a uniform, prescribed background. 
 
 Meraxes was designed from its first release [@mutch2016] to couple the two: it runs a
-semi-analytic model on the merger trees of an N-body simulation together with a
+semi-analytic model on the horizontal merger trees of an N-body simulation together with a
 semi-numerical reionization scheme, so that reionization feedback acts on the galaxies
-that drive it. ASTRAEUS [@hutter2021] later took a similar approach. Meraxes has since
+that drive it [see also ASTRAEUS, @hutter2021, for a similar approach]. Meraxes has since
 been extended to follow the IGM through cosmic dawn, with X-ray heating,
 Lyman-$\alpha$ coupling and the spin temperature [@balu2023]. It also models Population
 III star formation in minihaloes, with Lyman–Werner feedback and metal enrichment
-[@ventura2024; @ventura2025]. A single run therefore predicts the galaxy population,
-reionization and the full 21-cm signal.
+[@ventura2024; @ventura2025].
 
 # Software design
 
@@ -145,22 +145,22 @@ the IGM calculation use two different parallel decompositions:
   21cmFAST [@mesinger2011; @murray2020] is then applied in Fourier space, and the resulting
   ionization and feedback fields are returned to the galaxies on their own ranks.
 
-**Inputs and outputs.** Meraxes reads merger trees from gbpTrees [@poole2017] and from
+**Inputs and outputs.** Meraxes can read merger trees from gbpTrees [@poole2017] and from
 VELOCIraptor and TreeFrog [@elahi2019a; @elahi2019b]. This includes augmented trees,
 such as those extended to lower-mass haloes with the Monte Carlo algorithm darkforest
-[@qiu2021] or super-resolved with a generative model [@brennan2025]. It also reads
+[@qiu2021] or super-resolved with a generative model [@brennan2026]. It also reads
 density and velocity grids from the N-body simulation. Output is written with parallel
 HDF5, in one file per rank plus a master file that links them. It includes galaxy
 catalogues, IGM grids (ionization, gas temperature, spin temperature and 21-cm
 brightness temperature), 21-cm power spectra and light-cones, and mass and luminosity
 functions.
 
-**Performance.** \autoref{fig:timing} shows the time Meraxes records for each phase at
+**Performance.** \autoref{fig:timing} shows the time Meraxes spends in each phase at
 every snapshot, on one node of the Gadi supercomputer at NCI Australia with two 24-core
 Intel Xeon Platinum 8268 processors at 2.9 GHz. With the full 21-cm calculation, the IGM
 limits a run: the ionization and spin-temperature calculations take two-thirds of the 5 h
 L210_AUG run. Both can be switched off, leaving the reading of the merger trees as the
-main cost, as the galaxy physics is cheap (2% of this run, against 12% for the trees). On
+main cost, given the galaxy physics takes only 2% of this run. On
 the 10 $h^{-1}$ Mpc test box L10 [@testdata], 48 ranks run 14 times faster than one
 (\autoref{fig:scaling}). The galaxy physics speeds up 30 times and the IGM calculation
 about 20 times, but reading the trees does not speed up, because every rank receives all
@@ -177,8 +177,8 @@ efficiency (right). Points are medians of three runs and bars their
 range.\label{fig:scaling}](scaling.png){ width=100% }
 
 **Configuration.** Run parameters come from text files layered over a defaults file and
-a per-simulation file. Optional physics that changes the galaxy data structure is
-selected at compile time with CMake, so runs that don't use it pay no memory for it:
+a per-simulation file. Optional physics modules are selected at compile time with CMake,
+so the arrays they need are allocated only when they are used:
 
 - `USE_MINI_HALOS`: molecular cooling in minihaloes, Population III star formation,
   Lyman–Werner feedback and metal enrichment of the IGM [@ventura2024; @ventura2025].
@@ -188,11 +188,10 @@ selected at compile time with CMake, so runs that don't use it pay no memory for
 - `USE_STOCHASTICITY`: galaxy-to-galaxy scatter in the escape fraction of ionizing
   photons and in X-ray luminosity, and recalibration of the source properties.
 
-**Parameter inference.** Meraxes can also be built as a shared library. In this mode it
-keeps haloes and grids in memory between runs, so an external driver can re-run the
-model with new parameters without reading the merger trees again. Mhysa, a companion
-Python package, uses this to connect Meraxes to Python samplers and optimisers for
-Bayesian parameter inference [@mutch2024]; it is not yet publicly released.
+**Parameter inference.** Users can also run Meraxes in an interactive mode or build it as
+a shared library for an external driver. In these modes, Meraxes keeps haloes and grids
+in memory between runs and re-runs the model with new parameters without reading the
+merger trees again (compare the time spent reading the trees in \autoref{fig:timing}).
 
 **Testing and documentation.** Unit tests built with Criterion check individual physics
 routines. A regression suite runs six physics configurations on a public 10 $h^{-1}$ Mpc
@@ -216,7 +215,7 @@ study:
 - the thermal memory of reionization [@davies2019]
 - infrared excess and dust [@qiu2019]
 - high-redshift black holes [@marshall2020]
-- the thermal and reionization history of a large volume [@balu2023]
+- the thermal and reionization history of the IGM [@balu2023]
 - Population III star formation and its imprint on the 21-cm signal [@ventura2024; @ventura2025]
 - the evolution of the ionizing escape fraction, inferred jointly from galaxy and
   reionization observations [@mutch2024]
@@ -226,19 +225,15 @@ study:
 - the impact of galaxy-to-galaxy stochasticity on reionization and the 21-cm signal
   [@zhu2026]
 
-<!-- TODO: give the number of papers in the public ADS library of Meraxes papers
-(https://ui.adsabs.harvard.edu/public-libraries/CWUcYnt3TsmG6BuOKjR0Fw) and note any
-users outside the core team. -->
-
-The code has been developed openly since 2013 by contributors at several Australian
-institutions, and its history is preserved in the public repository.
+The papers that use Meraxes are collected in a public
+[ADS library](https://ui.adsabs.harvard.edu/public-libraries/CWUcYnt3TsmG6BuOKjR0Fw).
 
 # AI usage disclosure
 
-<!-- TODO: every author should check this statement and add any other use (for example
-in the documentation or earlier code). -->
+<!-- TODO: every author should check this statement and add any other use. -->
 
-Generative AI was used in preparing this submission. In 2026, Claude Code (Anthropic,
+Generative AI was used in preparing this submission. The code written before 2026 was
+developed by the authors alone, without generative AI. In 2026, Claude Code (Anthropic,
 using the Claude Opus 5.5 model) was used to implement the regression-test suite, the
 continuous-integration workflows and the formatting tools, to fix and review code changes
 in recent pull requests, and to update the documentation. GitHub Copilot was also used to
@@ -255,9 +250,9 @@ ARC Centre of Excellence for All Sky Astrophysics in 3 Dimensions (ASTRO 3D; pro
 number CE170100013). Over this period S.J.M. started Meraxes and led its development,
 with contributions from several team members, some of whom have since left astronomy.
 Y.Q.'s Discovery Early Career Researcher Award (DECRA; DE240101129) supports its current
-development, which Y.Q. now leads with ongoing contributions from F.S. and S.Z.
-
-<!-- TODO: consider acknowledging computing (e.g. Gadi at NCI Australia and OzSTAR at
-Swinburne). -->
+development, which Y.Q. now leads with ongoing contributions from F.S. and S.Z. 
+The development and simulations were carried out using Gadi at the National
+Computational Infrastructure (NCI Australia) and the OzSTAR supercomputing facility at
+Swinburne University of Technology.
 
 # References
