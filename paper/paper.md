@@ -87,12 +87,13 @@ Radiation-hydrodynamic simulations resolve the relevant physics but are too expe
 for either.
 
 Meraxes fills this gap. Galaxy histories come from merger trees, so star formation,
-feedback and enrichment reflect how each galaxy assembled. The IGM is computed with
-fast excursion-set methods on a grid that is spatially matched to the galaxies. The
-code is aimed at researchers in high-redshift galaxy formation and 21-cm cosmology who
-need galaxy populations and IGM observables from one consistent model. A single run
-produces, for example, ultraviolet, [O III] and X-ray luminosity functions alongside
-21-cm power spectra and light-cones (\autoref{fig:uvlf} and \autoref{fig:lightcones}).
+feedback and enrichment reflect how each galaxy assembled. The IGM is computed with fast
+excursion-set methods [@mesinger2011] on a grid that is spatially matched to the
+galaxies. The code is aimed at researchers in high-redshift galaxy formation and 21-cm
+cosmology who need galaxy populations and IGM observables from one consistent model. A
+single run produces, for example, ultraviolet, [O III] and X-ray luminosity functions
+alongside 21-cm power spectra and light-cones (\autoref{fig:uvlf} and
+\autoref{fig:lightcones}).
 
 ![Rest-frame ultraviolet (1600 Å) luminosity functions of Meraxes galaxies (black lines)
 from $z = 20$ to $5$, compared with measurements from Hubble, JWST and ground-based
