@@ -155,6 +155,24 @@ catalogues, IGM grids (ionization, gas temperature, spin temperature and 21-cm
 brightness temperature), 21-cm power spectra and light-cones, and mass and luminosity
 functions.
 
+**Performance.** Meraxes records the time of each phase at every snapshot. On one 48-core
+node, a 210 $h^{-1}$ Mpc run with the full 21-cm calculation takes 4–5 h, two-thirds to
+three-quarters of it in the ionization and spin-temperature calculations on the 512$^3$
+grid (\autoref{fig:timing}). On the 2048$^3$-particle version of the test box [@testdata],
+48 ranks run 14 times faster than one (\autoref{fig:scaling}). The galaxy physics speeds
+up 30 times and the IGM calculation about 20 times. Reading the merger trees does not
+speed up: every rank receives all of each snapshot's trees and keeps only its own forests.
+
+![Wall-clock time of each phase per snapshot (top) and cumulative (bottom) on 48 MPI
+ranks, for the 2048$^3$-particle test box and the 210 $h^{-1}$ Mpc volume with and without
+augmented trees. Output is written only at the marked snapshots. Other includes the 21-cm
+maps, light-cones and load imbalance.\label{fig:timing}](timing.png){ width=100% }
+
+![Strong scaling on the 2048$^3$-particle test box: total time of each phase, excluding
+set-up (left), and parallel efficiency (right). Points are medians of three runs and bars
+their range, wide only for file input and
+output.\label{fig:scaling}](scaling.png){ width=100% }
+
 **Configuration.** Run parameters come from text files layered over a defaults file and
 a per-simulation file. Optional physics that changes the galaxy data structure is
 selected at compile time with CMake, so runs that don't use it pay no memory for it:
