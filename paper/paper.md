@@ -159,7 +159,7 @@ functions.
 every snapshot, on one node of the Gadi supercomputer at NCI Australia with two 24-core
 Intel Xeon Platinum 8268 processors at 2.9 GHz. With the full 21-cm calculation, the IGM
 limits a run: the ionization and spin-temperature calculations take two-thirds of the 5 h
-L210_aug run. Both can be switched off, leaving the reading of the merger trees as the
+L210_AUG run. Both can be switched off, leaving the reading of the merger trees as the
 main cost, as the galaxy physics is cheap (2% of this run, against 12% for the trees). On
 the 10 $h^{-1}$ Mpc test box L10 [@testdata], 48 ranks run 14 times faster than one
 (\autoref{fig:scaling}). The galaxy physics speeds up 30 times and the IGM calculation
@@ -168,7 +168,7 @@ of each snapshot's trees. The [Meraxes
 Guide](https://meraxes-docs.readthedocs.io/en/latest/performance.html) describes these
 tests in detail.
 
-![Wall-clock time of each phase per snapshot (top) and cumulative (bottom) for L210_aug
+![Wall-clock time of each phase per snapshot (top) and cumulative (bottom) for L210_AUG
 and L10 on 48 MPI ranks. Output is written only at the marked snapshots. Other includes
 the 21-cm maps, light-cones and load imbalance.\label{fig:timing}](timing.png){ width=100% }
 
