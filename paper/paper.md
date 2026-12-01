@@ -95,13 +95,11 @@ single run produces, for example, ultraviolet, [O III] and X-ray luminosity func
 alongside 21-cm power spectra and light-cones (\autoref{fig:uvlf} and
 \autoref{fig:lightcones}).
 
-![Rest-frame ultraviolet (1600 Å) luminosity functions of Meraxes galaxies (black lines)
-from $z = 20$ to $5$, compared with measurements from Hubble, JWST and ground-based
-surveys (symbols) [@finkelstein2015; @oesch2016; @livermore2017; @atek2018;
-@ishigaki2018; @bouwens2021; @finkelstein2022; @kauffmann2022; @naidu2022; @donnan2023;
-@harikane2023; @leethochawalit2023; @perezgonzalez2023].\label{fig:uvlf}](uvlf.jpg){ width=100% }
-
-<!-- TODO: name the simulation and run behind the luminosity functions. -->
+![Rest-frame ultraviolet luminosity functions of galaxies (blue) and of accreting black
+holes (red) from $z = 15$ to $5$, in a Meraxes model of the 210 $h^{-1}$ Mpc volume with
+merger trees augmented to the atomic-cooling limit [@qin2026]. Symbols show the observed
+luminosity functions of galaxies (blue), of faint active galactic nuclei found by JWST
+(orange) and of quasars (red), as compiled by @qin2026.\label{fig:uvlf}](uvlf.png){ width=100% }
 
 ![Light-cones of the 21-cm brightness temperature, $\delta T_{\rm b}$, from $z \approx 30$
 to $5$ in the 210 $h^{-1}$ Mpc simulations of @balu2023. L210 uses the merger trees of the
