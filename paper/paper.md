@@ -54,7 +54,7 @@ affiliations:
     index: 1
   - name: School of Physics, The University of Melbourne, Australia  # TODO: check per author
     index: 2
-date: 23 October 2026
+date: 2 December 2026
 bibliography: paper.bib
 ---
 
