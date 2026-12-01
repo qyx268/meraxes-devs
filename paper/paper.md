@@ -234,8 +234,8 @@ The development of Meraxes has received continuous support from the Australian R
 Council (ARC), including J.S.B.W.'s Australian Laureate Fellowship (FL110100072) and the
 ARC Centre of Excellence for All Sky Astrophysics in 3 Dimensions (ASTRO 3D; project
 number CE170100013). Over this period S.J.M. started Meraxes and led its development,
-with contributions from several team members who have since left astronomy. Y.Q.'s
-Discovery Early Career Researcher Award (DECRA; DE240101129) supports its current
+with contributions from several team members, some of whom have since left astronomy.
+Y.Q.'s Discovery Early Career Researcher Award (DECRA; DE240101129) supports its current
 development, which Y.Q. now leads with ongoing contributions from F.S. and S.Z.
 
 <!-- TODO: consider acknowledging computing (e.g. Gadi at NCI Australia and OzSTAR at
