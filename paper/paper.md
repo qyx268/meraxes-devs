@@ -65,7 +65,8 @@ of cosmic history. It follows the baryons in dark matter haloes along merger tre
 cosmological N-body simulations: gas infall and cooling, star formation, supernova and
 black-hole feedback, galaxy mergers and chemical enrichment. At every snapshot the
 galaxies it has formed become the sources of a semi-numerical calculation of the
-intergalactic medium (IGM) on a three-dimensional grid covering the same volume. That
+intergalactic medium (IGM) on a periodic three-dimensional grid covering the same
+simulation box. That
 calculation follows the ionization and thermal state of hydrogen through cosmic dawn and
 the epoch of reionization (EoR) and predicts the 21-cm signal. Its results feed back on the
 galaxies as photoheating in ionized regions suppresses gas accretion onto
@@ -98,11 +99,12 @@ single run produces, for example, ultraviolet, [O III] and X-ray luminosity func
 alongside 21-cm power spectra and light-cones (\autoref{fig:uvlf} and
 \autoref{fig:lightcones}).
 
-![Rest-frame ultraviolet luminosity functions of galaxies (blue) and of accreting black
-holes (red) from $z = 15$ to $5$, in a Meraxes model of the 210 $h^{-1}$ Mpc volume with
-merger trees augmented to the atomic-cooling limit [@qin2026]. Symbols show the observed
-luminosity functions of galaxies (blue), of faint active galactic nuclei found by JWST
-(orange) and of quasars (red), as compiled by @astrodatapy.\label{fig:uvlf}](uvlf.png){ width=100% }
+![Rest-frame ultraviolet luminosity functions from $z = 15$ to $5$ in a Meraxes model of
+the 210 $h^{-1}$ Mpc volume with merger trees augmented to the atomic-cooling limit
+[@qin2026]. Lines show the model for galaxies (blue) and accreting black holes (red), and
+shaded bands their $1\sigma$ sample variance. Symbols show the observed luminosity
+functions of galaxies (blue), of faint active galactic nuclei found by JWST (orange) and of
+quasars (red), as compiled by @astrodatapy.\label{fig:uvlf}](uvlf.png){ width=100% }
 
 ![Light-cones of the 21-cm brightness temperature $\delta T_{\rm b}$ from $z \approx 30$ to
 $5$ in the 210 $h^{-1}$ Mpc simulations of @balu2023: with the N-body merger trees (L210),
@@ -189,9 +191,11 @@ so the arrays they need are allocated only when they are used:
   photons and in X-ray luminosity, and recalibration of the source properties.
 
 **Parameter inference.** Users can also run Meraxes in an interactive mode or build it as
-a shared library for an external driver. In these modes, Meraxes keeps haloes and grids
-in memory between runs and re-runs the model with new parameters without reading the
-merger trees again (compare the time spent reading the trees in \autoref{fig:timing}).
+a shared library for an external driver. In these modes, Meraxes reads the merger trees
+and grids and builds its lookup tables only once, keeping them in memory between runs.
+Each run with new parameters then repeats mainly the galaxy physics and, if enabled, the
+IGM calculation, which greatly shortens every model call in a parameter inference
+(compare the time spent reading the trees in \autoref{fig:timing}).
 
 **Testing and documentation.** Unit tests built with Criterion check individual physics
 routines. A regression suite runs six physics configurations on a public 10 $h^{-1}$ Mpc
