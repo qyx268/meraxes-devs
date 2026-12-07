@@ -31,6 +31,9 @@ authors:
   - name: Paul M. Geil
     # orcid: TODO (none found in the ORCID registry)
     affiliation: 2  # TODO
+  - name: Madeline A. Marshall
+    orcid: 0000-0001-6434-7845
+    affiliation: 2  # TODO
   - name: Yisheng Qiu
     orcid: 0000-0002-7716-1094
     affiliation: 2  # TODO
